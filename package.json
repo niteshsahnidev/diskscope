@@ -1,0 +1,32 @@
+{
+  "name": "diskscope",
+  "version": "1.0.0",
+  "description": "Fast, read-only, zero-dependency TUI disk usage analyzer with SEA builds for Linux and macOS",
+  "type": "module",
+  "main": "build/diskscope.cjs",
+  "bin": {
+    "diskscope": "build/diskscope.cjs",
+    "ds": "build/diskscope.cjs"
+  },
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "bundle": "esbuild src/index.ts --bundle --platform=node --format=cjs --minify --target=node22 --banner:js=\"#!/usr/bin/env node\" --outfile=build/diskscope.cjs && chmod +x build/diskscope.cjs",
+    "build:sea": "node scripts/build-sea.mjs",
+    "install:local": "bash scripts/install.sh",
+    "uninstall:local": "bash scripts/install.sh --uninstall",
+    "test": "node --import tsx --test tests/*.test.ts"
+  },
+  "author": "Nitesh Sahni",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "postject": "^1.0.0-alpha.6",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
