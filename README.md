@@ -104,7 +104,8 @@ ds -x /                          # Also cross into other mounted drives
 ds -L ./my-project               # Follow symlinked folders (loop-safe)
 ds -d 2 .                        # Limit scan depth to 2 levels
 ds --ascii --no-color .          # Plain ASCII output for older terminals
-ds --json . > report.json        # Export structured JSON for scripts/CI
+ds --json . > report.json        # Print JSON to stdout (or redirect to a file)
+ds -o report.json .              # Export JSON directly to a file (implies --json)
 ds --json --max-depth 1 . | jq   # Quick summary of top-level folder sizes
 ```
 
@@ -164,6 +165,7 @@ ds [options] [path]
 | `--ascii` | Off | Use ASCII connectors (`|--`, `` `-- ``) and bar characters (`#`, `-`) |
 | `--no-color` | Auto | Disable ANSI colors *(also respects `NO_COLOR` and `TERM=dumb`)* |
 | `--json` | Off | Print structured JSON instead of opening the interactive TUI |
+| `-o`, `--output <file>` | — | Export JSON scan result directly to `<file>` (implies `--json`) |
 | `-h`, `--help` | — | Show help |
 | `-v`, `--version` | — | Show version |
 

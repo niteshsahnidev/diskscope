@@ -2,6 +2,7 @@
  * Application entrypoint for diskscope (both dev/tsx and Node.js SEA builds).
  */
 
+import * as fs from 'node:fs/promises';
 import { buildJsonReport } from './analysis/json.js';
 import { formatHelpText, parseArgs } from './cli.js';
 import { APP_NAME, APP_VERSION } from './constants.js';
@@ -39,7 +40,13 @@ async function main(): Promise<void> {
   if (options.json) {
     const { root, progress } = await scanDirectory(scanOptions);
     const report = buildJsonReport(root, options.targetPath, progress, options.maxDepth);
-    process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+    const serialized = `${JSON.stringify(report, null, 2)}\n`;
+    if (options.outputPath !== null) {
+      await fs.writeFile(options.outputPath, serialized, 'utf8');
+      process.stdout.write(`Wrote JSON report to ${options.outputPath}\n`);
+    } else {
+      process.stdout.write(serialized);
+    }
     return;
   }
 

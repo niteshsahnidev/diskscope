@@ -25,6 +25,7 @@ export interface CliOptions {
   ascii: boolean;
   noColor: boolean;
   json: boolean;
+  outputPath: string | null;
   help: boolean;
   version: boolean;
 }
@@ -52,6 +53,7 @@ export function formatHelpText(): string {
     '      --ascii             Use ASCII box-drawing & bar glyphs',
     '      --no-color          Disable ANSI colors',
     '      --json              Output scan result as JSON (non-interactive)',
+    '  -o, --output <file>     Export JSON scan result to a file (implies --json)',
     '  -h, --help              Show this help message',
     '  -v, --version           Show version',
     '',
@@ -90,6 +92,7 @@ export function parseArgs(argv: readonly string[], cwd = process.cwd()): ParseRe
     ascii: false,
     noColor: false,
     json: false,
+    outputPath: null,
     help: false,
     version: false,
   };
@@ -172,6 +175,16 @@ export function parseArgs(argv: readonly string[], cwd = process.cwd()): ParseRe
         case '--json':
           options.json = true;
           break;
+        case '-o':
+        case '--output': {
+          const rawOut = nextValue();
+          if (rawOut === undefined || rawOut.length === 0) {
+            throw new Error(`Missing value for ${flag}`);
+          }
+          options.outputPath = path.resolve(cwd, rawOut);
+          options.json = true;
+          break;
+        }
         case '-c':
         case '--concurrency':
           options.concurrency = parsePositiveInt(nextValue(), flag, MIN_CONCURRENCY, MAX_CONCURRENCY);
